@@ -1,4 +1,4 @@
-﻿'use strict';
+'use strict';
 const API_ORIGIN = window.location.protocol === 'file:' ? 'https://ehoser.de' : window.location.origin;
 const API = API_ORIGIN + '/api';
 const CHAT_CACHE_VERSION = 'v3';
@@ -778,8 +778,13 @@ async function submitChatRegister(event) {
     const username = document.getElementById('chatRegisterUsername').value.trim();
     const password = document.getElementById('chatRegisterPassword').value;
     const confirmation = document.getElementById('chatRegisterPasswordConfirm').value;
+    const acceptedLegal = Boolean(document.getElementById('chatRegisterAcceptLegal')?.checked);
     if (password !== confirmation) {
         setChatAuthStatus('Die Passwörter stimmen nicht überein.', true);
+        return;
+    }
+    if (!acceptedLegal) {
+        setChatAuthStatus('Bitte bestätige, dass du die Datenschutzbedingungen und Nutzungsbedingungen gelesen hast und ihnen zustimmst.', true);
         return;
     }
     const button = document.getElementById('chatRegisterSubmit');
@@ -794,7 +799,9 @@ async function submitChatRegister(event) {
                 username,
                 password,
                 unlockCode: accessCode,
-                referralCode: new URLSearchParams(window.location.search).get('ref') || undefined
+                referralCode: new URLSearchParams(window.location.search).get('ref') || undefined,
+                acceptedTerms: true,
+                acceptedPrivacy: true
             })
         });
         const data = await response.json().catch(() => ({}));

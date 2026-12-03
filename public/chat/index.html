@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="UTF-8">
@@ -81,11 +81,20 @@
       <p class="chat-auth-note">Deine echte <strong>@ehoser.de</strong>-Adresse wählst du direkt nach der Anmeldung.</p>
       <label class="chat-auth-field"><span>Passwort</span><input id="chatRegisterPassword" type="password" minlength="6" autocomplete="new-password" placeholder="Mindestens 6 Zeichen" required></label>
       <label class="chat-auth-field"><span>Passwort wiederholen</span><input id="chatRegisterPasswordConfirm" type="password" minlength="6" autocomplete="new-password" placeholder="Passwort erneut eingeben" required></label>
+      <label class="chat-legal-consent" for="chatRegisterAcceptLegal">
+        <input id="chatRegisterAcceptLegal" type="checkbox" required>
+        <span>Ich habe die <a href="/datenschutz" target="_blank" rel="noopener noreferrer">Datenschutzbedingungen</a> und die <a href="/nutzungsbedingungen" target="_blank" rel="noopener noreferrer">Nutzungsbedingungen</a> vollständig gelesen und stimme ihnen ausdrücklich zu.</span>
+      </label>
       <button id="chatRegisterSubmit" class="btn-primary" type="submit">Account erstellen <span aria-hidden="true">→</span></button>
     </form>
     <div class="chat-auth-divider"><span>oder</span></div>
     <div id="chatGoogleSignIn" class="chat-google-sign-in"></div>
     <p id="chatAuthStatus" class="chat-auth-status" aria-live="polite"></p>
+    <p class="chat-legal-links">
+      <a href="/datenschutz" target="_blank" rel="noopener noreferrer">Datenschutzbedingungen</a>
+      <span aria-hidden="true">&middot;</span>
+      <a href="/nutzungsbedingungen" target="_blank" rel="noopener noreferrer">Nutzungsbedingungen</a>
+    </p>
   </div>
 </div>
 

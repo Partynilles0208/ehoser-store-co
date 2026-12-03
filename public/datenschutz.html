@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Datenschutzbedingungen – ehoser</title>
+    <meta name="description" content="Vollständige Datenschutzbedingungen (DSGVO) für die ehoser-Plattform, Control Center, Chat, KI-Dienste und Apps.">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #050e16;
+            --bg-soft: #0a1c28;
+            --card: rgba(10, 26, 38, 0.88);
+            --text: #e2f0f9;
+            --muted: #8cb6cf;
+            --line: rgba(80, 160, 200, 0.18);
+            --brand: #0ef0d0;
+            --brand-soft: rgba(14, 240, 208, 0.12);
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+            background:
+                radial-gradient(circle at top left, rgba(14, 138, 155, 0.22), transparent 36%),
+                radial-gradient(circle at bottom right, rgba(77, 159, 255, 0.16), transparent 40%),
+                var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            min-height: 100vh;
+        }
+        .legal-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(16px);
+            background: rgba(5, 14, 22, 0.86);
+            border-bottom: 1px solid var(--line);
+        }
+        .legal-header-inner {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .brand-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text);
+            text-decoration: none;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        .brand-badge {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, #0ef0d0, #25d366);
+            color: #041b17;
+            font-weight: 800;
+        }
+        .header-nav {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .nav-pill {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 7px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            transition: all 0.2s ease;
+        }
+        .nav-pill:hover, .nav-pill.active {
+            color: var(--brand);
+            border-color: rgba(14, 240, 208, 0.45);
+            background: var(--brand-soft);
+        }
+        .legal-container {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 36px 20px 72px;
+        }
+        .hero-card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 24px;
+            padding: 32px;
+            margin-bottom: 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+        }
+        .kicker {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--brand);
+            background: var(--brand-soft);
+            border: 1px solid rgba(14, 240, 208, 0.28);
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+        }
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            margin: 0 0 10px;
+            line-height: 1.2;
+        }
+        .meta-line {
+            color: var(--muted);
+            font-size: 0.95rem;
+            margin: 0;
+        }
+        .toc-card {
+            background: rgba(8, 20, 30, 0.75);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 20px 24px;
+            margin-bottom: 28px;
+        }
+        .toc-card h2 {
+            font-size: 1rem;
+            margin: 0 0 12px;
+            color: var(--brand);
+        }
+        .toc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 8px 16px;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .toc-grid a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.92rem;
+        }
+        .toc-grid a:hover {
+            color: var(--brand);
+            text-decoration: underline;
+        }
+        .legal-section {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            padding: 26px 28px;
+            margin-bottom: 18px;
+        }
+        .legal-section h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.28rem;
+            margin: 0 0 12px;
+            color: #fff;
+        }
+        .legal-section h3 {
+            font-size: 1.02rem;
+            margin: 18px 0 8px;
+            color: var(--brand);
+        }
+        .legal-section p {
+            margin: 0 0 12px;
+            color: #cfe3f0;
+        }
+        .legal-section ul {
+            margin: 0 0 12px;
+            padding-left: 20px;
+            color: #cfe3f0;
+        }
+        .legal-section li {
+            margin-bottom: 6px;
+        }
+        .legal-section strong {
+            color: #fff;
+        }
+        .legal-footer {
+            margin-top: 36px;
+            padding-top: 22px;
+            border-top: 1px solid var(--line);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+        .legal-footer a {
+            color: var(--brand);
+            text-decoration: none;
+        }
+        .legal-footer a:hover { text-decoration: underline; }
+        @media (max-width: 640px) {
+            .hero-card, .legal-section { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="legal-header">
+        <div class="legal-header-inner">
+            <a href="/chat/" class="brand-link">
+                <span class="brand-badge">E</span>
+                <span>ehoser</span>
+            </a>
+            <nav class="header-nav" aria-label="Rechtliche Navigation">
+                <a href="/datenschutz" class="nav-pill active">Datenschutzbedingungen</a>
+                <a href="/nutzungsbedingungen" class="nav-pill">Nutzungsbedingungen</a>
+                <a href="/chat/" class="nav-pill">Zum Chat</a>
+                <a href="/control-center/" class="nav-pill">Control Center</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="legal-container">
+        <section class="hero-card">
+            <span class="kicker">DSGVO &amp; Transparenz</span>
+            <h1>Datenschutzbedingungen von ehoser</h1>
+            <p class="meta-line">
+                Stand: 1. Dezember 2026 &middot; Gültig für das Ehoser Control Center, ehoser Chat, das @ehoser.de-Postfach, den App Store, KI-Dienste, Entwickler-Tools sowie alle integrierten Web-Apps.
+            </p>
+        </section>
+
+        <nav class="toc-card" aria-label="Inhaltsverzeichnis">
+            <h2>Inhaltsverzeichnis</h2>
+            <ul class="toc-grid">
+                <li><a href="#ds-1">1. Verantwortlicher &amp; Geltungsbereich</a></li>
+                <li><a href="#ds-2">2. Registrierung &amp; Kontodaten</a></li>
+                <li><a href="#ds-3">3. Anmeldung mit Google (OAuth)</a></li>
+                <li><a href="#ds-4">4. ehoser Chat, E2EE &amp; Medien</a></li>
+                <li><a href="#ds-5">5. Audio-, Video- &amp; Gruppenanrufe</a></li>
+                <li><a href="#ds-6">6. E-Mail-Postfach (@ehoser.de)</a></li>
+                <li><a href="#ds-7">7. KI-Dienste &amp; Moderation</a></li>
+                <li><a href="#ds-8">8. App Store, Sites &amp; Web-Apps</a></li>
+                <li><a href="#ds-9">9. Sicherheit, Logs &amp; Lokaler Speicher</a></li>
+                <li><a href="#ds-10">10. Speicherdauer &amp; Kontolöschung</a></li>
+                <li><a href="#ds-11">11. Deine Rechte nach der DSGVO</a></li>
+                <li><a href="#ds-12">12. Änderungen dieser Bedingungen</a></li>
+            </ul>
+        </nav>
+
+        <section id="ds-1" class="legal-section">
+            <h2>1. Verantwortlicher &amp; Geltungsbereich</h2>
+            <p>
+                Der Schutz deiner personenbezogenen Daten ist uns wichtig. Diese Datenschutzbedingungen informieren dich darüber, welche Daten bei der Nutzung der geschlossenen Plattform <strong>ehoser</strong> erhoben, verarbeitet und gespeichert werden, zu welchen Zwecken dies geschieht und welche Rechte dir zustehen.
+            </p>
+            <p>
+                Die Verarbeitung erfolgt im Einklang mit der Datenschutz-Grundverordnung (DSGVO) sowie den geltenden nationalen Datenschutzgesetzen. Bei Fragen zum Datenschutz kannst du dich jederzeit über das interne Support-Postfach oder die Kontaktfunktion im Control Center an den Plattformbetreiber wenden.
+            </p>
+        </section>
+
+        <section id="ds-2" class="legal-section">
+            <h2>2. Registrierung, Zugangskontrolle &amp; Kontodaten</h2>
+            <p>
+                ehoser ist eine geschlossene Community. Für die Erstellung und Verwaltung eines Benutzerkontos verarbeiten wir folgende Daten:
+            </p>
+            <ul>
+                <li><strong>Zugangs- &amp; Kontodaten:</strong> Gewählter Benutzername, eingegebener Entsperrcode (zur Berechtigungsprüfung), Passwort (ausschließlich kryptografisch gesalzen und gehasht mittels <code>bcrypt</code> gespeichert), sowie ein automatisch generierter Login-Code als Backup-Anmeldeverfahren.</li>
+                <li><strong>E-Mail-Adresse (optional):</strong> Sofern du eine E-Mail-Adresse bei der Registrierung oder später in den Kontoeinstellungen angibst, wird diese zur Kontoverifizierung (6-stelliger Bestätigungscode) und zur Kontowiederherstellung genutzt.</li>
+                <li><strong>Einwilligungsnachweis:</strong> Bei der Registrierung dokumentieren wir den Zeitpunkt deiner ausdrücklichen Zustimmung zu diesen Datenschutzbedingungen und den <a href="/nutzungsbedingungen" style="color:var(--brand)">Nutzungsbedingungen</a> sowie die jeweils akzeptierte Version.</li>
+                <li><strong>Profil- &amp; Plan-Daten:</strong> Profilbild-URL bzw. hochgeladenes Avatarbild, Kontostatus (Gratis, Pro, Premium), Einladungs-/Referral-Codes sowie Desktop-Anmeldecodes.</li>
+            </ul>
+            <p>
+                Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung bzw. Bereitstellung der Plattformfunktionen) sowie Art. 6 Abs. 1 lit. a DSGVO (Einwilligung).
+            </p>
+        </section>
+
+        <section id="ds-3" class="legal-section">
+            <h2>3. Anmeldung mit Google (Optional)</h2>
+            <p>
+                Sofern Google Sign-In auf der Plattform aktiviert ist und du dich freiwillig für eine Anmeldung über dein Google-Konto entscheidest, übermittelt Google ein ID-Token an unseren Server. Dieses wird serverseitig über die Google-Schnittstelle (<code>oauth2.googleapis.com</code>) verifiziert.
+            </p>
+            <ul>
+                <li>Verarbeitet werden: Google-Nutzerkennung (<code>sub</code>), deine Google-E-Mail-Adresse und dein Anzeigename zur Kontoerstellung oder -zuordnung.</li>
+                <li>Auch bei der Registrierung über Google gilt der erforderliche Entsperrcode sowie die Akzeptanz dieser Datenschutz- und Nutzungsbedingungen.</li>
+            </ul>
+        </section>
+
+        <section id="ds-4" class="legal-section">
+            <h2>4. ehoser Chat, Ende-zu-Ende-Verschlüsselung &amp; Medien</h2>
+            <h3>4.1 Direktnachrichten &amp; Gruppenchats</h3>
+            <p>
+                Für die Bereitstellung von Einzel- und Gruppenchats verarbeiten wir Nachrichten, Zeitstempel, Empfänger-/Gruppenzuordnungen, Lese- und Zustellbestätigungen sowie Tipp-Indikatoren.
+            </p>
+            <h3>4.2 Ende-zu-Ende-Verschlüsselung (E2EE) &amp; Lokale Speicherung</h3>
+            <p>
+                Für Gruppen unterstützt ehoser Chat eine Ende-zu-Ende-Verschlüsselung (E2EE). Dabei werden private Schlüssel lokal auf deinem Endgerät erzeugt und gespeichert; auf dem Server wird lediglich dein öffentlicher Schlüssel hinterlegt. Nachrichten können zudem im lokalen Browserspeicher (<code>localStorage</code> / IndexedDB) vorgehalten werden, um einen schnellen Zugriff zu ermöglichen. Optional kannst du eine lokale Chat-PIN-Sperre einrichten.
+            </p>
+            <h3>4.3 Medien-Uploads &amp; Meldungen</h3>
+            <p>
+                Hochgeladene Dateien, Bilder oder Sprachnachrichten werden zum Zwecke der Zustellung an deine Chatpartner gespeichert. Wenn ein Nutzer eine Nachricht oder Gruppe wegen Regelverstößen meldet, werden die gemeldeten Inhalte zur Prüfung durch Administratoren gesichert.
+            </p>
+        </section>
+
+        <section id="ds-5" class="legal-section">
+            <h2>5. Audio-, Video- &amp; Gruppenanrufe (WebRTC)</h2>
+            <p>
+                Bei Sprach-, Video- und Gruppenanrufen werden Verbindungs- und Signalisierungsdaten (SDP-Offers/Answers und ICE-Kandidaten) über den Server ausgetauscht, um eine direkte WebRTC-Verbindung zwischen den Teilnehmern aufzubauen. Audio- und Videoströme werden grundsätzlich direkt zwischen den Teilnehmern (Peer-to-Peer) übertragen und nicht dauerhaft auf unseren Servern aufgezeichnet.
+            </p>
+            <p>
+                Eine optionale Bildschirmfreigabe im Rahmen des Admin-Supports erfolgt ausschließlich nach deiner ausdrücklichen Bestätigung in einer entsprechenden Abfrage.
+            </p>
+        </section>
+
+        <section id="ds-6" class="legal-section">
+            <h2>6. Internes E-Mail-Postfach (@ehoser.de)</h2>
+            <p>
+                Registrierte Nutzer können eine interne <strong>@ehoser.de</strong>-Adresse beanspruchen und über das integrierte Postfach Nachrichten empfangen und versenden. Eingehende E-Mails werden über angebundene E-Mail-Dienste (z. B. Resend-Webhooks) entgegengenommen und deinem Postfach zugeordnet. Absender, Empfänger, Betreff, Zeitstempel und Nachrichteninhalt werden gespeichert, solange du die Nachrichten nicht löschst oder dein Konto auflöst.
+            </p>
+        </section>
+
+        <section id="ds-7" class="legal-section">
+            <h2>7. KI-Dienste, Schreibassistenz &amp; Moderation</h2>
+            <p>
+                ehoser bietet verschiedene KI-gestützte Funktionen an (z. B. ehoser KI-Chat, KI-Bild- und Videogenerierung, Spiel-Generator / Game Creator, Learning-Assistent, Support-KI, Chat-Autokorrektur sowie PS-Analyse).
+            </p>
+            <ul>
+                <li><strong>Verarbeitung deiner Eingaben:</strong> Die von dir eingegebenen Texte, Prompts oder Chat-Ausschnitte werden an den jeweiligen KI-Endpunkt übermittelt, um die gewünschte Antwort oder Datei zu generieren.</li>
+                <li><strong>Nutzungsrichtlinien &amp; Sperrprotokoll:</strong> Zur Verhinderung von Missbrauch prüfen automatisierte Schutzmechanismen KI-Anfragen auf Verstöße gegen die Nutzungsrichtlinien. Bei Verstößen werden Verwarnungen und bei drei Verstößen eine 7-tägige KI-Sperre im Konto vermerkt.</li>
+            </ul>
+        </section>
+
+        <section id="ds-8" class="legal-section">
+            <h2>8. App Store, Sites, Developer Platform &amp; Web-Apps</h2>
+            <ul>
+                <li><strong>App Store:</strong> Wir speichern, welche Apps du installiert oder heruntergeladen hast. Von Administratoren hochgeladene Dateien können automatisiert (z. B. über VirusTotal) auf Schadcode geprüft werden.</li>
+                <li><strong>Sites &amp; Sites Generator:</strong> Wenn du eigene Webseiten unter <code>/sites/:slug</code> veröffentlichst, werden die von dir erstellten Inhalte öffentlich bzw. innerhalb der Plattform abrufbar gespeichert.</li>
+                <li><strong>Developer Platform:</strong> Für Entwickler speichern wir erstellte Projekte, API-Schlüssel und Zugriffe über <code>/api/v1</code>.</li>
+                <li><strong>Integrierte Tools &amp; Web-Apps:</strong> Dienste wie <em>EarthDrive</em>, <em>Skybreak</em>, <em>Oasis</em>, <em>Face Warp</em> oder Mini-Tools (z. B. Geburtstags-Tracker, Spiele-Highscores) verarbeiten Daten teilweise rein lokal im Browser (z. B. Kamera-Frames bei Face Warp bleiben lokal auf deinem Gerät).</li>
+            </ul>
+        </section>
+
+        <section id="ds-9" class="legal-section">
+            <h2>9. Sicherheit, Protokolldaten &amp; Lokaler Speicher</h2>
+            <p>
+                Zur Absicherung der Plattform (Art. 6 Abs. 1 lit. f DSGVO – berechtigtes Interesse an IT-Sicherheit und Missbrauchsschutz) verarbeiten wir:
+            </p>
+            <ul>
+                <li><strong>JWT-Tokens &amp; Sitzungsdaten:</strong> Zur Authentifizierung wird ein signiertes JSON Web Token (JWT) im lokalen Speicher deines Browsers abgelegt.</li>
+                <li><strong>Rate-Limiting &amp; IP-Adressen:</strong> Bei Anmelde-, Registrierungs- und API-Anfragen wird deine IP-Adresse kurzzeitig zur Abwehr von Brute-Force-Angriffen und Spam ausgewertet.</li>
+                <li><strong>Online-Status &amp; Personalisierung:</strong> Heartbeat-Signale zeigen deinen Online-Status an; optionale Personalisierungs-Events passen die Benutzeroberfläche an dein Nutzungsverhalten an.</li>
+            </ul>
+        </section>
+
+        <section id="ds-10" class="legal-section">
+            <h2>10. Speicherdauer &amp; Kontolöschung</h2>
+            <p>
+                Wir speichern deine personenbezogenen Daten nur so lange, wie dein Benutzerkonto aktiv ist oder dies zur Erfüllung der jeweiligen Zwecke sowie gesetzlicher Aufbewahrungspflichten erforderlich ist.
+            </p>
+            <p>
+                Du kannst jederzeit in den Kontoeinstellungen die <strong>Löschung deines Kontos</strong> beantragen. Während einer definierten Übergangsfrist kannst du den Löschantrag widerrufen; nach Ablauf der Frist werden dein Konto und die zugehörigen Daten automatisiert und endgültig gelöscht.
+            </p>
+        </section>
+
+        <section id="ds-11" class="legal-section">
+            <h2>11. Deine Rechte nach der DSGVO</h2>
+            <p>Dir stehen hinsichtlich deiner bei uns gespeicherten personenbezogenen Daten grundsätzlich folgende Rechte zu:</p>
+            <ul>
+                <li><strong>Auskunftsrecht (Art. 15 DSGVO):</strong> Auskunft über deine verarbeiteten Daten.</li>
+                <li><strong>Berichtigungsrecht (Art. 16 DSGVO):</strong> Korrektur unrichtiger Profildaten in den Einstellungen.</li>
+                <li><strong>Löschungsrecht (Art. 17 DSGVO):</strong> Beantragung der Löschung deines Kontos und deiner Daten.</li>
+                <li><strong>Einschränkung &amp; Widerspruch (Art. 18, 21 DSGVO):</strong> Einschränkung oder Widerspruch gegen bestimmte Verarbeitungen.</li>
+                <li><strong>Datenübertragbarkeit (Art. 20 DSGVO):</strong> Export deiner Chatverläufe über die Export-Funktion.</li>
+                <li><strong>Widerruf von Einwilligungen (Art. 7 Abs. 3 DSGVO):</strong> Jederzeit mit Wirkung für die Zukunft.</li>
+                <li><strong>Beschwerderecht (Art. 77 DSGVO):</strong> Beschwerde bei einer zuständigen Datenschutz-Aufsichtsbehörde.</li>
+            </ul>
+        </section>
+
+        <section id="ds-12" class="legal-section">
+            <h2>12. Änderungen dieser Datenschutzbedingungen</h2>
+            <p>
+                Wir behalten uns vor, diese Datenschutzbedingungen bei Weiterentwicklung der Plattform oder geänderten rechtlichen Vorgaben anzupassen. Über wesentliche Änderungen informieren wir dich innerhalb der Plattform. Die jeweils aktuelle Fassung ist jederzeit unter <a href="/datenschutz" style="color:var(--brand)">/datenschutz</a> abrufbar.
+            </p>
+        </section>
+
+        <footer class="legal-footer">
+            <span>&copy; 2026 ehoser &middot; Datenschutzbedingungen</span>
+            <div>
+                <a href="/nutzungsbedingungen">Zu den Nutzungsbedingungen</a>
+                &nbsp;&middot;&nbsp;
+                <a href="/chat/">Zurück zu ehoser Chat</a>
+            </div>
+        </footer>
+    </main>
+</body>
+</html>

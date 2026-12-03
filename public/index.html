@@ -1459,6 +1459,15 @@
                                 >
                             </div>
 
+                            <div class="form-group legal-consent-group" style="margin: 12px 0 16px;">
+                                <label for="registerAcceptLegal" style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:0.86rem;line-height:1.45;color:#cfe3f0;font-weight:400;">
+                                    <input type="checkbox" id="registerAcceptLegal" required style="width:18px;height:18px;min-width:18px;margin-top:2px;accent-color:#0ef0d0;cursor:pointer;">
+                                    <span>
+                                        Ich habe die <a href="/datenschutz" target="_blank" rel="noopener noreferrer" style="color:#0ef0d0;text-decoration:underline;">Datenschutzbedingungen</a> und die <a href="/nutzungsbedingungen" target="_blank" rel="noopener noreferrer" style="color:#0ef0d0;text-decoration:underline;">Nutzungsbedingungen</a> vollständig gelesen und stimme ihnen ausdrücklich zu.*
+                                    </span>
+                                </label>
+                            </div>
+
                             <button type="submit" class="btn-primary">Registrieren</button>
                         </form>
 
@@ -1507,6 +1516,12 @@
 
                         <div class="auth-help-area">
                             <button type="button" class="btn-secondary" onclick="toggleMoreLoginOptions()">Weitere Anmeldeoptionen</button>
+                        </div>
+
+                        <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:14px;font-size:0.82rem;color:var(--muted);">
+                            <a href="/datenschutz" target="_blank" rel="noopener noreferrer" style="color:#0ef0d0;text-decoration:underline;">Datenschutzbedingungen</a>
+                            <span aria-hidden="true">&middot;</span>
+                            <a href="/nutzungsbedingungen" target="_blank" rel="noopener noreferrer" style="color:#0ef0d0;text-decoration:underline;">Nutzungsbedingungen</a>
                         </div>
 
                         <div id="moreLoginOptions" style="display:none; margin-top: 12px;">

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nutzungsbedingungen – ehoser</title>
+    <meta name="description" content="Vollständige Nutzungsbedingungen für ehoser Control Center, ehoser Chat, App Store, KI-Dienste, Sites und Entwickler-Plattform.">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #050e16;
+            --bg-soft: #0a1c28;
+            --card: rgba(10, 26, 38, 0.88);
+            --text: #e2f0f9;
+            --muted: #8cb6cf;
+            --line: rgba(80, 160, 200, 0.18);
+            --brand: #0ef0d0;
+            --brand-soft: rgba(14, 240, 208, 0.12);
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+            background:
+                radial-gradient(circle at top left, rgba(14, 138, 155, 0.22), transparent 36%),
+                radial-gradient(circle at bottom right, rgba(77, 159, 255, 0.16), transparent 40%),
+                var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            min-height: 100vh;
+        }
+        .legal-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(16px);
+            background: rgba(5, 14, 22, 0.86);
+            border-bottom: 1px solid var(--line);
+        }
+        .legal-header-inner {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .brand-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text);
+            text-decoration: none;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        .brand-badge {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, #0ef0d0, #25d366);
+            color: #041b17;
+            font-weight: 800;
+        }
+        .header-nav {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .nav-pill {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 7px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            transition: all 0.2s ease;
+        }
+        .nav-pill:hover, .nav-pill.active {
+            color: var(--brand);
+            border-color: rgba(14, 240, 208, 0.45);
+            background: var(--brand-soft);
+        }
+        .legal-container {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 36px 20px 72px;
+        }
+        .hero-card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 24px;
+            padding: 32px;
+            margin-bottom: 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+        }
+        .kicker {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--brand);
+            background: var(--brand-soft);
+            border: 1px solid rgba(14, 240, 208, 0.28);
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+        }
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            margin: 0 0 10px;
+            line-height: 1.2;
+        }
+        .meta-line {
+            color: var(--muted);
+            font-size: 0.95rem;
+            margin: 0;
+        }
+        .toc-card {
+            background: rgba(8, 20, 30, 0.75);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 20px 24px;
+            margin-bottom: 28px;
+        }
+        .toc-card h2 {
+            font-size: 1rem;
+            margin: 0 0 12px;
+            color: var(--brand);
+        }
+        .toc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 8px 16px;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .toc-grid a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.92rem;
+        }
+        .toc-grid a:hover {
+            color: var(--brand);
+            text-decoration: underline;
+        }
+        .legal-section {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            padding: 26px 28px;
+            margin-bottom: 18px;
+        }
+        .legal-section h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.28rem;
+            margin: 0 0 12px;
+            color: #fff;
+        }
+        .legal-section h3 {
+            font-size: 1.02rem;
+            margin: 18px 0 8px;
+            color: var(--brand);
+        }
+        .legal-section p {
+            margin: 0 0 12px;
+            color: #cfe3f0;
+        }
+        .legal-section ul {
+            margin: 0 0 12px;
+            padding-left: 20px;
+            color: #cfe3f0;
+        }
+        .legal-section li {
+            margin-bottom: 6px;
+        }
+        .legal-section strong {
+            color: #fff;
+        }
+        .legal-footer {
+            margin-top: 36px;
+            padding-top: 22px;
+            border-top: 1px solid var(--line);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+        .legal-footer a {
+            color: var(--brand);
+            text-decoration: none;
+        }
+        .legal-footer a:hover { text-decoration: underline; }
+        @media (max-width: 640px) {
+            .hero-card, .legal-section { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="legal-header">
+        <div class="legal-header-inner">
+            <a href="/chat/" class="brand-link">
+                <span class="brand-badge">E</span>
+                <span>ehoser</span>
+            </a>
+            <nav class="header-nav" aria-label="Rechtliche Navigation">
+                <a href="/datenschutz" class="nav-pill">Datenschutzbedingungen</a>
+                <a href="/nutzungsbedingungen" class="nav-pill active">Nutzungsbedingungen</a>
+                <a href="/chat/" class="nav-pill">Zum Chat</a>
+                <a href="/control-center/" class="nav-pill">Control Center</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="legal-container">
+        <section class="hero-card">
+            <span class="kicker">Regeln &amp; Vereinbarung</span>
+            <h1>Nutzungsbedingungen von ehoser</h1>
+            <p class="meta-line">
+                Stand: 1. Dezember 2026 &middot; Verbindliche Bedingungen für die Registrierung und Nutzung aller Dienste der Plattform ehoser.
+            </p>
+        </section>
+
+        <nav class="toc-card" aria-label="Inhaltsverzeichnis">
+            <h2>Inhaltsverzeichnis</h2>
+            <ul class="toc-grid">
+                <li><a href="#nb-1">1. Geltungsbereich &amp; Zustimmung</a></li>
+                <li><a href="#nb-2">2. Zugang &amp; Kontosicherheit</a></li>
+                <li><a href="#nb-3">3. Verhaltensregeln &amp; Verbote</a></li>
+                <li><a href="#nb-4">4. KI-Richtlinien &amp; Sperrsystem</a></li>
+                <li><a href="#nb-5">5. Chat, Anrufe &amp; Postfach</a></li>
+                <li><a href="#nb-6">6. App Store, Sites &amp; API</a></li>
+                <li><a href="#nb-7">7. Pläne &amp; Einladungs-Boni</a></li>
+                <li><a href="#nb-8">8. Moderation &amp; Kündigung</a></li>
+                <li><a href="#nb-9">9. Verfügbarkeit &amp; Haftung</a></li>
+                <li><a href="#nb-10">10. Schlussbestimmungen</a></li>
+            </ul>
+        </nav>
+
+        <section id="nb-1" class="legal-section">
+            <h2>1. Geltungsbereich &amp; Vertragsschluss</h2>
+            <p>
+                Diese Nutzungsbedingungen regeln die Nutzung der geschlossenen Plattform <strong>ehoser</strong> einschließlich des Control Centers, von ehoser Chat, des internen E-Mail-Postfachs (<code>@ehoser.de</code>), des App Stores, aller KI-Funktionen, der Sites-Erstellung, der Entwickler-Plattform sowie der integrierten Web-Apps und Spiele.
+            </p>
+            <p>
+                Mit dem Abschluss der Registrierung und deiner ausdrücklichen Bestätigung, diese Nutzungsbedingungen sowie die <a href="/datenschutz" style="color:var(--brand)">Datenschutzbedingungen</a> vollständig gelesen zu haben und ihnen zuzustimmen, kommt eine verbindliche Nutzungsvereinbarung zustande.
+            </p>
+        </section>
+
+        <section id="nb-2" class="legal-section">
+            <h2>2. Zugangsvoraussetzungen &amp; Kontosicherheit</h2>
+            <ul>
+                <li><strong>Geschlossene Community:</strong> Der Zugang zu ehoser setzt einen gültigen Entsperrcode bzw. eine Einladung voraus. Die unbefugte Weitergabe von Entsperrcodes an Dritte ist untersagt.</li>
+                <li><strong>Zugangsdaten geheim halten:</strong> Du bist verpflichtet, dein Passwort, deinen generierten Login-Code, eine optionale Chat-PIN sowie API- oder Chat-Tokens vertraulich zu behandeln und vor dem Zugriff Dritter zu schützen.</li>
+                <li><strong>Ein Konto pro Person:</strong> Das automatisierte Anlegen von Konten (Bots) sowie das Erstellen von Mehrfachkonten zur Umgehung von Sperren oder zum Erschleichen von Boni ist verboten.</li>
+            </ul>
+        </section>
+
+        <section id="nb-3" class="legal-section">
+            <h2>3. Verhaltensregeln &amp; Verbotene Inhalte</h2>
+            <p>Bei der Nutzung von ehoser verpflichtest du dich zu einem respektvollen und rechtmäßigen Verhalten. Insbesondere untersagt sind:</p>
+            <ul>
+                <li>Beleidigungen, Bedrohungen, Mobbing, Belästigung, Diskriminierung oder Hassrede gegenüber anderen Mitgliedern.</li>
+                <li>Das Verbreiten von rechtswidrigen, gewaltverherrlichenden, jugendgefährdenden oder urheberrechtsverletzenden Inhalten.</li>
+                <li>Spam, Phishing, Betrugsversuche, das Verbreiten von Schadsoftware (Viren, Trojaner, manipulierte APKs) oder unaufgeforderte Werbung.</li>
+                <li>Jegliche Versuche, Sicherheitsmechanismen, Rate-Limits, Zugriffskontrollen oder Moderationssperren der Plattform zu umgehen oder fremde Konten anzugreifen.</li>
+            </ul>
+        </section>
+
+        <section id="nb-4" class="legal-section">
+            <h2>4. KI-Nutzungsrichtlinien &amp; 3-Verstöße-Regelung</h2>
+            <p>
+                Die KI-Funktionen von ehoser (KI-Chat, Bild- und Videogenerierung, Spiel-Generator, Learning-Assistent, Support-KI, Autokorrektur) dürfen ausschließlich verantwortungsvoll und im Rahmen geltenden Rechts genutzt werden.
+            </p>
+            <ul>
+                <li>Es ist untersagt, KI-Systeme für schädliche, illegale, täuschende oder missbräuchliche Inhalte zu verwenden oder Sicherheitsfilter gezielt auszuhebeln.</li>
+                <li><strong>Verwarn- und Sperrsystem:</strong> Verstöße gegen die KI-Nutzungsrichtlinien werden erfasst. Nach einer letzten Warnung führt ein dritter Verstoß automatisch zu einer <strong>7-tägigen Sperre aller KI-Funktionen</strong> für das betroffene Konto.</li>
+                <li>KI-generierte Ausgaben können Fehler enthalten und ersetzen keine fachliche, rechtliche oder medizinische Beratung.</li>
+            </ul>
+        </section>
+
+        <section id="nb-5" class="legal-section">
+            <h2>5. ehoser Chat, Anrufe &amp; Postfach</h2>
+            <p>
+                Für alle in Chats, Gruppen, Anrufen oder über deine <code>@ehoser.de</code>-Adresse übermittelten Inhalte bist du selbst verantwortlich.
+            </p>
+            <ul>
+                <li><strong>Ende-zu-Ende-Verschlüsselung:</strong> Wenn du E2EE in Gruppen aktivierst, liegen die Schlüssel auf deinem Gerät. Bei Verlust des Geräts oder Löschen des Browserspeichers können verschlüsselte Nachrichten nicht wiederhergestellt werden.</li>
+                <li><strong>Meldefunktion:</strong> Regelverstöße im Chat können über die integrierte Meldefunktion gemeldet werden, damit Administratoren geeignete Maßnahmen ergreifen können.</li>
+            </ul>
+        </section>
+
+        <section id="nb-6" class="legal-section">
+            <h2>6. App Store, Sites &amp; Developer Platform</h2>
+            <ul>
+                <li><strong>App Store &amp; Web-Apps:</strong> Die Nutzung heruntergeladener Apps oder integrierter Web-Anwendungen (z. B. EarthDrive, Skybreak, Oasis, Face Warp) erfolgt auf eigene Verantwortung.</li>
+                <li><strong>Eigene Sites:</strong> Wenn du über den Sites Generator eigene Seiten unter <code>/sites/:slug</code> veröffentlichst, garantierst du, dass diese keine Rechte Dritter verletzen und keine rechtswidrigen Inhalte enthalten.</li>
+                <li><strong>Entwickler-API:</strong> API-Schlüssel dürfen nicht missbräuchlich verwendet oder zur Überlastung der Infrastruktur eingesetzt werden.</li>
+            </ul>
+        </section>
+
+        <section id="nb-7" class="legal-section">
+            <h2>7. Pläne (Gratis, Pro, Premium) &amp; Einladungs-Boni</h2>
+            <p>
+                ehoser bietet verschiedene Funktionsstufen (Gratis, Pro, Premium) an. Über das Einladungssystem können bestehende Nutzer neue Mitglieder werben; nach erfolgreicher Registrierung über einen gültigen Einladungslink erhalten beide Beteiligten den jeweils angezeigten Bonus (z. B. 2 Tage Pro). Ein Missbrauch durch Selbst-Einladungen oder Schein-Konten führt zum Entzug des Bonus und ggf. zur Kontosperrung.
+            </p>
+        </section>
+
+        <section id="nb-8" class="legal-section">
+            <h2>8. Moderation, Sperrung &amp; Kontolöschung</h2>
+            <p>
+                Bei Verstößen gegen diese Nutzungsbedingungen ist der Betreiber berechtigt, Inhalte zu entfernen, Funktionen einzuschränken oder das Benutzerkonto vorübergehend bzw. dauerhaft zu sperren.
+            </p>
+            <p>
+                Du kannst deine Nutzung jederzeit beenden, indem du in den Kontoeinstellungen die Löschung deines Kontos beantragst.
+            </p>
+        </section>
+
+        <section id="nb-9" class="legal-section">
+            <h2>9. Verfügbarkeit &amp; Haftungsbeschränkung</h2>
+            <p>
+                Wir bemühen uns um einen stabilen und sicheren Betrieb der Plattform, übernehmen jedoch keine Garantie für eine ununterbrochene Verfügbarkeit. Wartungsarbeiten (Wartungsmodus), Updates oder technische Störungen können zu vorübergehenden Einschränkungen führen.
+            </p>
+            <p>
+                Die Haftung des Betreibers ist – soweit gesetzlich zulässig – auf Vorsatz und grobe Fahrlässigkeit beschränkt. Für Datenverluste aufgrund unsachgemäßer Aufbewahrung von Login-Codes oder lokalen E2EE-Schlüsseln wird keine Haftung übernommen.
+            </p>
+        </section>
+
+        <section id="nb-10" class="legal-section">
+            <h2>10. Schlussbestimmungen</h2>
+            <p>
+                Sollten einzelne Bestimmungen dieser Nutzungsbedingungen unwirksam sein oder werden, bleibt die Wirksamkeit der übrigen Bestimmungen unberührt. Wir behalten uns vor, diese Nutzungsbedingungen bei Bedarf anzupassen; die aktuelle Fassung ist jederzeit unter <a href="/nutzungsbedingungen" style="color:var(--brand)">/nutzungsbedingungen</a> einsehbar.
+            </p>
+        </section>
+
+        <footer class="legal-footer">
+            <span>&copy; 2026 ehoser &middot; Nutzungsbedingungen</span>
+            <div>
+                <a href="/datenschutz">Zu den Datenschutzbedingungen</a>
+                &nbsp;&middot;&nbsp;
+                <a href="/chat/">Zurück zu ehoser Chat</a>
+            </div>
+        </footer>
+    </main>
+</body>
+</html>

@@ -1,4 +1,4 @@
-﻿/* ── Reset & Base ─────────────────────────────────────────────────────────── */
+/* ── Reset & Base ─────────────────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
@@ -189,6 +189,22 @@ body.ehoser-android-app textarea { touch-action: manipulation; }
 .chat-google-sign-in { min-height:42px; display:flex; justify-content:center; }
 .login-wall-box .chat-auth-status { min-height:20px; margin:14px 0 0; color:#8be9d0; font-size:.82rem; line-height:1.35; }
 .login-wall-box .chat-auth-status.error { color:#ff9ba2; }
+.chat-legal-consent {
+    display:flex; align-items:flex-start; gap:10px; margin:2px 0 4px;
+    color:#b7ced1; font-size:.78rem; line-height:1.45; font-weight:500; cursor:pointer;
+}
+.chat-legal-consent input[type="checkbox"] {
+    width:17px; height:17px; min-width:17px; min-height:17px; margin:2px 0 0; padding:0;
+    accent-color:#25d366; cursor:pointer; flex-shrink:0;
+}
+.chat-legal-consent a, .chat-legal-links a {
+    color:#70e2be; text-decoration:underline; text-underline-offset:2px;
+}
+.chat-legal-consent a:hover, .chat-legal-links a:hover { color:#9ef2d7; }
+.chat-legal-links {
+    display:flex; justify-content:center; align-items:center; gap:8px; flex-wrap:wrap;
+    margin:10px 0 0; font-size:.76rem; color:#71868a;
+}
 
 @media (max-width:520px) {
     .login-wall { display:block; padding:0; overflow:auto; }

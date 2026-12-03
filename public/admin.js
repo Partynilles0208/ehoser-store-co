@@ -1,5 +1,21 @@
 let activeAdminCode = null;
 
+async function parseJsonResponse(response) {
+    const rawText = await response.text();
+    if (!rawText || !rawText.trim()) {
+        if (!response.ok) {
+            throw new Error(`Serverfehler (HTTP ${response.status}): Leere Antwort`);
+        }
+        return {};
+    }
+    try {
+        return JSON.parse(rawText);
+    } catch {
+        throw new Error(`Serverfehler (HTTP ${response.status}): Ungültige JSON-Antwort`);
+    }
+}
+
+
 const accessForm = document.getElementById('adminAccessForm');
 const secureArea = document.getElementById('adminSecureArea');
 const form = document.getElementById('uploadForm');
@@ -170,7 +186,7 @@ form.addEventListener('submit', async (event) => {
             body: JSON.stringify({ iconName: iconFile.name, apkName: apkFile.name })
         });
 
-        const urls = await urlResponse.json();
+        const urls = await parseJsonResponse(urlResponse);
         if (!urlResponse.ok) {
             setStatus(`Fehler: ${urls.error || 'Upload-URLs konnten nicht erstellt werden.'}`, 'error');
             return;
@@ -217,7 +233,7 @@ form.addEventListener('submit', async (event) => {
             })
         });
 
-        const data = await saveResponse.json();
+        const data = await parseJsonResponse(saveResponse);
         if (!saveResponse.ok) {
             setStatus(`Fehler: ${data.error || 'Speichern fehlgeschlagen.'}`, 'error');
             return;
@@ -242,7 +258,7 @@ async function loadRegisteredUsers() {
             headers: { 'x-admin-key': activeAdminCode }
         });
 
-        const users = await response.json();
+        const users = await parseJsonResponse(response);
         if (!response.ok) {
             setListFallback(usersList, 'Ohne Anmeldung: Nutzer konnten nicht geladen werden.');
             setStatus(users.error || 'Nutzer konnten nicht geladen werden.', 'error');
@@ -290,7 +306,7 @@ async function resetUserLoginCode(userId, username) {
             method: 'POST',
             headers: { 'x-admin-key': activeAdminCode }
         });
-        const data = await response.json();
+        const data = await parseJsonResponse(response);
         if (!response.ok) {
             setStatus(data.error || 'Login-Code konnte nicht zurückgesetzt werden.', 'error');
             return;
@@ -316,7 +332,7 @@ async function loadPlanRequests() {
         const response = await fetch(`${window.location.origin}/api/admin/plan-requests`, {
             headers: { 'x-admin-key': activeAdminCode }
         });
-        const data = await response.json();
+        const data = await parseJsonResponse(response);
         if (!response.ok) {
             planRequestsList.innerHTML = '<li>Tarif-Anfragen konnten nicht geladen werden.</li>';
             return;
@@ -344,7 +360,7 @@ async function confirmPlanPayment(requestId) {
             method: 'POST',
             headers: { 'x-admin-key': activeAdminCode }
         });
-        const data = await response.json();
+        const data = await parseJsonResponse(response);
         if (!response.ok) {
             setStatus(data.error || 'Zahlung konnte nicht bestaetigt werden.', 'error');
             return;
@@ -364,7 +380,7 @@ async function addPlanMonth(userId, plan) {
             headers: { 'Content-Type': 'application/json', 'x-admin-key': activeAdminCode },
             body: JSON.stringify({ plan })
         });
-        const data = await response.json();
+        const data = await parseJsonResponse(response);
         if (!response.ok) {
             setStatus(data.error || 'Monat konnte nicht hinzugefuegt werden.', 'error');
             return;
@@ -384,7 +400,7 @@ async function loadVotes() {
         const res = await fetch(`${window.location.origin}/api/admin/votes`, {
             headers: { 'x-admin-key': activeAdminCode }
         });
-        const data = await res.json();
+        const data = await parseJsonResponse(res);
         if (!res.ok) { el.innerHTML = '<li>Ohne Anmeldung: Abstimmung konnte nicht geladen werden.</li>'; return; }
         const { count, threshold, remaining, voters, unlocked } = data;
         el.innerHTML = `
@@ -409,7 +425,7 @@ async function unlockUserUpdate(userId, enabled) {
             headers: { 'Content-Type': 'application/json', 'x-admin-key': activeAdminCode },
             body: JSON.stringify({ enabled })
         });
-        const data = await response.json();
+        const data = await parseJsonResponse(response);
         if (!response.ok) {
             setStatus(data.error || 'Update-Freischaltung fehlgeschlagen.', 'error');
             return;
@@ -429,7 +445,7 @@ async function toggleUserPs(userId, enabled) {
             headers: { 'Content-Type': 'application/json', 'x-admin-key': activeAdminCode },
             body: JSON.stringify({ enabled })
         });
-        const data = await response.json();
+        const data = await parseJsonResponse(response);
         if (!response.ok) {
             setStatus(data.error || 'PS-Status-Änderung fehlgeschlagen.', 'error');
             return;
@@ -452,7 +468,7 @@ async function toggleUserPro(userId, enabled) {
             },
             body: JSON.stringify({ enabled, days: 30 })
         });
-        const data = await response.json();
+        const data = await parseJsonResponse(response);
         if (!response.ok) {
             setStatus(data.error || 'Pro-Status konnte nicht geändert werden.', 'error');
             return;
@@ -475,7 +491,7 @@ async function toggleUserPremium(userId, enabled) {
             },
             body: JSON.stringify({ enabled, days: 30 })
         });
-        const data = await response.json();
+        const data = await parseJsonResponse(response);
         if (!response.ok) {
             setStatus(data.error || 'Premium-Status konnte nicht geaendert werden.', 'error');
             return;
@@ -495,7 +511,7 @@ async function loadResetRequests() {
             headers: { 'x-admin-key': activeAdminCode }
         });
 
-        const requests = await response.json();
+        const requests = await parseJsonResponse(response);
         if (!response.ok) {
             setListFallback(resetRequestsList, 'Ohne Anmeldung: Reset-Anfragen konnten nicht geladen werden.');
             setStatus(requests.error || 'Reset-Anfragen konnten nicht geladen werden.', 'error');
@@ -531,7 +547,7 @@ async function loadChatReports() {
         const response = await fetch(`${window.location.origin}/api/admin/chat-reports?status=open`, {
             headers: { 'x-admin-key': activeAdminCode }
         });
-        const payload = await response.json();
+        const payload = await parseJsonResponse(response);
         if (!response.ok) {
             setListFallback(chatReportsList, 'Ohne Anmeldung: Chat-Meldungen konnten nicht geladen werden.');
             setStatus(payload.error || 'Chat-Meldungen konnten nicht geladen werden.', 'error');
@@ -614,7 +630,7 @@ async function adminContinueReport() {
             },
             body: JSON.stringify({ actionType, targetUsername, banHours, description })
         });
-        const data = await response.json();
+        const data = await parseJsonResponse(response);
         if (!response.ok) {
             setStatus(data.error || 'Meldung konnte nicht bearbeitet werden.', 'error');
             return;
@@ -629,6 +645,7 @@ async function adminContinueReport() {
 function closeReportContextMenu() {
     if (!reportMessageContext) return;
     reportMessageContext.style.display = 'none';
+}
 
 async function adminUnbanUser() {
     const input = document.getElementById('unbanUsernameInput');
@@ -650,7 +667,7 @@ async function adminUnbanUser() {
             },
             body: JSON.stringify({ username })
         });
-        const data = await response.json();
+        const data = await parseJsonResponse(response);
         if (!response.ok) {
             setStatus(data.error || 'Entbannen fehlgeschlagen.', 'error');
             return;
@@ -679,7 +696,7 @@ async function deleteAllChats() {
                 'x-admin-key': activeAdminCode
             }
         });
-        const data = await response.json();
+        const data = await parseJsonResponse(response);
         if (!response.ok) {
             setStatus(data.error || 'Alle Chats konnten nicht gelöscht werden.', 'error');
             return;
@@ -690,7 +707,6 @@ async function deleteAllChats() {
     } catch (error) {
         setStatus(`Fehler beim Löschen aller Chats: ${error.message}`, 'error');
     }
-}
 }
 
 document.addEventListener('click', () => {
@@ -714,7 +730,7 @@ async function deleteUser(userId, username) {
             headers: { 'x-admin-key': activeAdminCode }
         });
 
-        const data = await response.json();
+        const data = await parseJsonResponse(response);
         if (!response.ok) {
             setStatus(data.error || 'Nutzer konnte nicht geloescht werden.', 'error');
             return;
@@ -733,7 +749,7 @@ async function approveResetRequest(requestId, username) {
             method: 'POST',
             headers: { 'x-admin-key': activeAdminCode }
         });
-        const data = await response.json();
+        const data = await parseJsonResponse(response);
         if (!response.ok) {
             setStatus(data.error || 'Anfrage konnte nicht angenommen werden.', 'error');
             return;
@@ -751,7 +767,7 @@ async function rejectResetRequest(requestId, username) {
             method: 'POST',
             headers: { 'x-admin-key': activeAdminCode }
         });
-        const data = await response.json();
+        const data = await parseJsonResponse(response);
         if (!response.ok) {
             setStatus(data.error || 'Anfrage konnte nicht abgelehnt werden.', 'error');
             return;
@@ -795,7 +811,7 @@ async function loadAdminApps() {
     try {
         const res = await fetch(`${window.location.origin}/api/apps`);
         if (!res.ok) throw new Error('Apps konnten nicht geladen werden');
-        const apps = await res.json();
+        const apps = await parseJsonResponse(res);
 
         if (!apps.length) {
             list.innerHTML = '<li style="color:var(--muted)">Keine Inhalte vorhanden.</li>';
@@ -824,7 +840,7 @@ async function deleteApp(appId, appName) {
             method: 'DELETE',
             headers: { 'x-admin-key': activeAdminCode }
         });
-        const data = await res.json();
+        const data = await parseJsonResponse(res);
         if (!res.ok) {
             setStatus(data.error || 'Eintrag konnte nicht entfernt werden.', 'error');
             return;
@@ -844,7 +860,7 @@ async function loadAppsForScan() {
     try {
         const res = await fetch(`${window.location.origin}/api/apps`);
         if (!res.ok) throw new Error('Apps konnten nicht geladen werden');
-        const apps = await res.json();
+        const apps = await parseJsonResponse(res);
 
         if (!apps.length) {
             list.innerHTML = '<li style="color:var(--muted)">Keine Inhalte vorhanden.</li>';
@@ -883,7 +899,7 @@ async function vtScanUrl(url, type, appId) {
             body: JSON.stringify({ url })
         });
 
-        const data = await res.json();
+        const data = await parseJsonResponse(res);
         if (!res.ok) {
             resultArea.innerHTML = `<span class="vt-badge vt-error">❌ ${escapeHtml(data.error || 'Fehler')}</span>`;
             return;
@@ -909,7 +925,7 @@ async function pollVtResult(analysisId, resultArea, attempt) {
             headers: { 'x-admin-key': activeAdminCode }
         });
 
-        const data = await res.json();
+        const data = await parseJsonResponse(res);
         if (!res.ok) {
             resultArea.innerHTML = `<span class="vt-badge vt-error">❌ ${escapeHtml(data.error || 'Fehler')}</span>`;
             return;
@@ -1030,7 +1046,7 @@ async function requestScreenShare(username) {
         headers: { 'Content-Type': 'application/json', 'x-admin-key': activeAdminCode },
         body: JSON.stringify({ username, offer })
     });
-    const data = await res.json();
+    const data = await parseJsonResponse(res);
     if (!res.ok) {
         setStatus(data.error || 'Fehler beim Senden', 'error');
         closeScreenShare();
@@ -1044,7 +1060,7 @@ async function requestScreenShare(username) {
             const r = await fetch(`${window.location.origin}/api/admin/screenshare/session/${svSession}`, {
                 headers: { 'x-admin-key': activeAdminCode }
             });
-            const d = await r.json();
+            const d = await parseJsonResponse(r);
 
             if (d.status === 'declined') {
                 clearInterval(svPoll); svPoll = null;

@@ -74,6 +74,14 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, 'public')));
 app.use('/uploads', express.static(uploadsRoot));
 
+app.get(['/datenschutz', '/datenschutz/'], (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'datenschutz.html'));
+});
+
+app.get(['/nutzungsbedingungen', '/nutzungsbedingungen/'], (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'nutzungsbedingungen.html'));
+});
+
 // Datenbank initialisieren
 const databasePath = isVercel ? '/tmp/store.db' : path.join(__dirname, 'store.db');
 
@@ -191,13 +199,17 @@ removeSeededDemoApps();
 
 // Zugangscode überprüfen und Benutzer registrieren
 app.post('/api/register', (req, res) => {
-  const { accessCode, username, email } = req.body;
+  const { accessCode, username, email, acceptedTerms, acceptedPrivacy } = req.body;
   const isAdmin = accessCode === ADMIN_UPLOAD_KEY;
 
   // Hier würdest du normalerweise die Codes validieren
   // Für Demo: Alle Codes mit 6 Ziffern akzeptieren
   if (!accessCode || accessCode.length < 6) {
     return res.status(400).json({ error: 'Ungültiger Zugangscode' });
+  }
+
+  if (acceptedTerms !== true || acceptedPrivacy !== true) {
+    return res.status(400).json({ error: 'Bitte bestätige, dass du die Datenschutzbedingungen und Nutzungsbedingungen gelesen hast und ihnen zustimmst.' });
   }
 
   if (!username || username.length < 3) {

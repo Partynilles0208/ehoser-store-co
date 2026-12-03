@@ -3620,6 +3620,7 @@ async function handleRegister(event) {
     const email = document.getElementById('email').value.trim();
     const password = document.getElementById('registerPassword').value.trim();
     const passwordConfirm = document.getElementById('registerPasswordConfirm').value.trim();
+    const acceptedLegal = Boolean(document.getElementById('registerAcceptLegal')?.checked);
 
     if (!password || password.length < 6) {
         showAlert('Passwort muss mindestens 6 Zeichen lang sein.', 'error');
@@ -3629,12 +3630,16 @@ async function handleRegister(event) {
         showAlert('Passwörter stimmen nicht überein.', 'error');
         return;
     }
+    if (!acceptedLegal) {
+        showAlert('Bitte bestätige, dass du die Datenschutzbedingungen und Nutzungsbedingungen gelesen hast und ihnen zustimmst.', 'error');
+        return;
+    }
 
     try {
         const response = await fetch(`${API_BASE}/register`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ unlockCode, username, email, password, referralCode: pendingReferral })
+            body: JSON.stringify({ unlockCode, username, email, password, referralCode: pendingReferral, acceptedTerms: true, acceptedPrivacy: true })
         });
 
         const data = await response.json();

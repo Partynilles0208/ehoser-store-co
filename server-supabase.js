@@ -1,4 +1,4 @@
-﻿const express = require('express');
+const express = require('express');
 const cors = require('cors');
 const path = require('path');
 const crypto = require('crypto');
@@ -1936,6 +1936,14 @@ app.get(['/control-center', '/control-center/'], (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
+app.get(['/datenschutz', '/datenschutz/'], (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'datenschutz.html'));
+});
+
+app.get(['/nutzungsbedingungen', '/nutzungsbedingungen/'], (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'nutzungsbedingungen.html'));
+});
+
 const chatOnlyRedirectPaths = ['/', '/index.html'];
 app.get(chatOnlyRedirectPaths, async (req, res) => {
   const host = String(req.hostname || '').toLowerCase();
@@ -2246,7 +2254,7 @@ app.post('/api/auth/google', async (req, res) => {
 
 // Registrierung
 app.post('/api/register', async (req, res) => {
-  const { unlockCode, username, email, referralCode, password } = req.body;
+  const { unlockCode, username, email, referralCode, password, acceptedTerms, acceptedPrivacy } = req.body;
   const clientKey = `register:${req.ip || 'unknown'}`;
 
   if (isRateLimited(clientKey)) {
@@ -2256,6 +2264,10 @@ app.post('/api/register', async (req, res) => {
   if (!UNLOCK_CODE || normalizeUnlockCodeInput(unlockCode) !== UNLOCK_CODE) {
     registerFailedAttempt(clientKey);
     return res.status(403).json({ error: 'Entsperrcode ist falsch.' });
+  }
+
+  if (acceptedTerms !== true || acceptedPrivacy !== true) {
+    return res.status(400).json({ error: 'Bitte bestätige, dass du die Datenschutzbedingungen und Nutzungsbedingungen gelesen hast und ihnen zustimmst.' });
   }
 
   if (!username || username.length < 3) {
@@ -2268,6 +2280,7 @@ app.post('/api/register', async (req, res) => {
 
   const loginCode = createLoginCode();
   const passwordHash = await bcrypt.hash(password, 12);
+  const legalAcceptedAt = new Date().toISOString();
 
   // Versuche zuerst mit password_hash Spalte zu registrieren
   let insertPayload = { username, email: email || null, access_code: loginCode, password_hash: passwordHash, verified: 1 };
@@ -2283,8 +2296,23 @@ app.post('/api/register', async (req, res) => {
       error = retry.error;
       // Passwort in user_profiles.settings als Backup speichern
       if (!error && retry.data) {
-        upsertProfile(username, { settings: { passwordHash } }).catch(() => {});
+        upsertProfile(username, {
+          settings: {
+            passwordHash,
+            legalAcceptedAt,
+            acceptedTermsVersion: '2026-12-01',
+            acceptedPrivacyVersion: '2026-12-01'
+          }
+        }).catch(() => {});
       }
+    } else if (!error && data) {
+      upsertProfile(username, {
+        settings: {
+          legalAcceptedAt,
+          acceptedTermsVersion: '2026-12-01',
+          acceptedPrivacyVersion: '2026-12-01'
+        }
+      }).catch(() => {});
     }
 
     if (error) {
@@ -3698,32 +3726,75 @@ app.get('/api/admin/users', async (req, res) => {
   }
 
   try {
-    const { data, error } = await supabaseAdmin
+    let { data, error } = await supabaseAdmin
       .from('users')
-      .select('id, username, created_at')
+      .select('id, username, created_at, pro_until, premium_until')
       .order('created_at', { ascending: false });
+
+    if (error) {
+      const fallback = await supabaseAdmin
+        .from('users')
+        .select('id, username, created_at')
+        .order('created_at', { ascending: false });
+      data = fallback.data;
+      error = fallback.error;
+    }
 
     if (error) throw error;
 
-    const users = [];
-    for (const userRow of (data || [])) {
-      const profile = await getProfile(userRow.username);
-      const { data: up } = await supabaseAdmin
+    const profileMap = new Map();
+    try {
+      let { data: profilesData, error: profilesError } = await supabaseAdmin
         .from('user_profiles')
-        .select('update_unlocked, ps_account')
-        .eq('username', userRow.username)
-        .single();
-      users.push({
-        ...userRow,
-        pro_until: profile.proUntil,
-        premium_until: profile.premiumUntil,
-        has_pro: profile.proUntil ? Date.parse(profile.proUntil) > Date.now() : false,
-        is_pro: profile.isPro,
-        is_premium: profile.isPremium,
+        .select('username, settings, pro_until, premium_until, update_unlocked, ps_account');
+      if (profilesError) {
+        const fallbackProfiles = await supabaseAdmin
+          .from('user_profiles')
+          .select('username, settings, pro_until, update_unlocked, ps_account');
+        profilesData = fallbackProfiles.data;
+      }
+      for (const row of (profilesData || [])) {
+        if (row?.username) profileMap.set(row.username, row);
+      }
+    } catch {}
+
+    const maxDateIso = (a, b) => {
+      const aMs = a ? Date.parse(a) : 0;
+      const bMs = b ? Date.parse(b) : 0;
+      if (Number.isFinite(bMs) && bMs > (Number.isFinite(aMs) ? aMs : 0)) return b;
+      return a || null;
+    };
+
+    const now = Date.now();
+    const users = (data || []).map((userRow) => {
+      const up = profileMap.get(userRow.username);
+      const mem = memoryProfiles.get(userRow.username);
+
+      let proUntil = maxDateIso(userRow.pro_until || null, up?.pro_until || null);
+      proUntil = maxDateIso(proUntil, mem?.proUntil || null);
+
+      let premiumUntil = maxDateIso(userRow.premium_until || null, up?.settings?.premiumUntil || null);
+      premiumUntil = maxDateIso(premiumUntil, up?.premium_until || null);
+      premiumUntil = maxDateIso(premiumUntil, mem?.premiumUntil || null);
+
+      const proMs = proUntil ? Date.parse(proUntil) : 0;
+      const premiumMs = premiumUntil ? Date.parse(premiumUntil) : 0;
+      const isPremium = Number.isFinite(premiumMs) && premiumMs > now;
+      const isPro = isPremium || (Number.isFinite(proMs) && proMs > now);
+
+      return {
+        id: userRow.id,
+        username: userRow.username,
+        created_at: userRow.created_at,
+        pro_until: proUntil,
+        premium_until: premiumUntil,
+        has_pro: Number.isFinite(proMs) && proMs > now,
+        is_pro: isPro,
+        is_premium: isPremium,
         update_unlocked: up?.update_unlocked === true,
         ps_account: up?.ps_account === true
-      });
-    }
+      };
+    });
     res.json(users);
   } catch (error) {
     console.error('Admin Users Error:', error);
@@ -8565,6 +8636,14 @@ app.use((req, res) => {
     return res.status(404).json({ error: 'Seite nicht gefunden' });
   }
   return res.status(404).sendFile(path.join(__dirname, 'public', '404.html'));
+});
+
+app.use((err, req, res, next) => {
+  if (!err) return next();
+  if (req.path.startsWith('/api/')) {
+    return res.status(err.status || 500).json({ error: err.message || 'Interner Serverfehler' });
+  }
+  return next(err);
 });
 
 module.exports = app;
